@@ -517,3 +517,11 @@ main:focus{outline:none}
 #form-contacto{scroll-margin-top:96px}
 @media (prefers-reduced-motion:reduce){.mq-pause{display:none}}
 @media (max-width:560px){.quick{transition:opacity .25s}.form-in-view .quick{opacity:0;pointer-events:none}}
+/* v3.2 · acceso a la plataforma ExoCollect */
+.acc-hint{margin-top:22px;font-size:.92rem;color:var(--texto);display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}
+.acceso{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;background:var(--espacio);border:1px solid var(--linea);border-left:3px solid var(--verde);padding:clamp(28px,5vw,52px)}
+.acceso>div{flex:1 1 380px;max-width:640px}
+.acceso .lead{margin-top:14px}
+.acceso .btn{flex:none}
+#acceso{scroll-margin-top:96px}
+@media (max-width:560px){.acceso .btn{width:100%;justify-content:center}}
