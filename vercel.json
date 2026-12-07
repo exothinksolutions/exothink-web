@@ -1,5 +1,13 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/exocollect", "has": [{ "type": "host", "value": "www.exothink.tech" }], "destination": "https://collect.exothink.tech/", "permanent": true },
+    { "source": "/exocollect", "has": [{ "type": "host", "value": "collect.exothink.tech" }], "destination": "/", "permanent": true },
+    { "source": "/:page(index|soluciones|nosotros|contacto)", "has": [{ "type": "host", "value": "collect.exothink.tech" }], "destination": "https://www.exothink.tech/:page", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "collect.exothink.tech" }], "destination": "/exocollect.html" }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
