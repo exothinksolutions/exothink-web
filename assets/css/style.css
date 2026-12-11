@@ -528,7 +528,7 @@ main:focus{outline:none}
 /* v3.3 · ExoDesk: "muy pronto", complementos y precios */
 .soon{font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor;color:var(--verde);white-space:nowrap}
 .btn.off,.link.off{cursor:not-allowed;opacity:.72}
-.btn.off:hover{transform:none;background:transparent;color:#fff}
+.btn.off,.btn.off:hover{transform:none;background:transparent;color:#fff;border-color:var(--grafito)}
 .btn.ghost.off:hover{background:linear-gradient(315deg,transparent 0 8.5px,#fff 8.5px 10.5px,transparent 10.5px) right bottom/16px 16px no-repeat border-box,transparent}
 .btn.off .soon{border-color:var(--verde)}
 .addons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -536,7 +536,10 @@ main:focus{outline:none}
 .addon .badge.soon-b{background:transparent;color:var(--grafito-texto,#9A9DA6);border:1px solid var(--linea)}
 .addon.is-soon .ic{border-color:var(--grafito);color:var(--grafito)}
 .addon.is-soon h3{color:var(--plata)}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:24px;margin-top:8px}
+.prices{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:8px}
+.price-side{display:grid;gap:24px}
+.price h3{margin:0 0 10px;font-size:1.4rem}
+.price p{max-width:none}
 .price{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--noche);border:1px solid var(--linea);padding:clamp(28px,4vw,44px)}
 .price.feat{border-color:var(--verde);border-top-width:3px}
 .price .eyebrow{margin-bottom:8px}
@@ -547,8 +550,26 @@ main:focus{outline:none}
 .price .alt-amt b{color:#fff}
 .price .checks{margin:0 0 28px;flex:1}
 .price .btn{align-self:flex-start}
-.price-note{text-align:center;max-width:none;font-size:.85rem;color:var(--grafito-texto,#9A9DA6);margin-top:28px}
+.price-note{max-width:none;font-size:.85rem;color:var(--grafito-texto,#9A9DA6);margin-top:28px}
 .exo-hero .acc-hint+.acc-hint{margin-top:10px}
 @media (max-width:1024px){.addons{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.prices{grid-template-columns:1fr}.price .btn{align-self:stretch;justify-content:center}}
+@media (max-width:860px){.prices{grid-template-columns:1fr}}
+@media (max-width:700px){.price .btn{align-self:stretch;justify-content:center}}
 @media (max-width:560px){.addons{grid-template-columns:1fr}}
+/* v3.4 · ExoDesk con los textos del cliente */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card .cita{margin-top:12px;font-size:.88rem;font-style:italic;color:var(--verde-claro)}
+.desk-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:center}
+.desk-hero h1{max-width:20ch}
+.fact{background:rgba(22,26,34,.92);border:1px solid var(--linea);padding:26px;font-size:.86rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.fact-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.fact-top b{display:block;font:800 1.05rem/1.2 var(--f-titulo);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.fact-top small,.fact-key{font:400 .74rem/1.4 var(--f-mono);color:var(--grafito-texto)}
+.sello{font:500 .66rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-claro);border:1px solid rgba(63,208,106,.35);background:rgba(63,208,106,.08);padding:6px 10px;white-space:nowrap}
+.fact-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--linea);color:var(--plata)}
+.fact-row span:first-child{color:var(--grafito-texto)}
+.fact-total{display:flex;justify-content:space-between;margin-top:14px;font:800 1.5rem/1 var(--f-titulo);color:#fff;text-transform:uppercase}
+.fact-key{margin-top:14px;font-size:.64rem;word-break:break-all;text-transform:uppercase}
+.products .prod:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:1024px){.grid4{grid-template-columns:repeat(2,1fr)}.desk-grid{grid-template-columns:1fr}.fact{max-width:460px}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}.fact{display:none}}
