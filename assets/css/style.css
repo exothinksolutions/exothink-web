@@ -525,3 +525,30 @@ main:focus{outline:none}
 .acceso .btn{flex:none}
 #acceso{scroll-margin-top:96px}
 @media (max-width:560px){.acceso .btn{width:100%;justify-content:center}}
+/* v3.3 · ExoDesk: "muy pronto", complementos y precios */
+.soon{font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor;color:var(--verde);white-space:nowrap}
+.btn.off,.link.off{cursor:not-allowed;opacity:.72}
+.btn.off:hover{transform:none;background:transparent;color:#fff}
+.btn.ghost.off:hover{background:linear-gradient(315deg,transparent 0 8.5px,#fff 8.5px 10.5px,transparent 10.5px) right bottom/16px 16px no-repeat border-box,transparent}
+.btn.off .soon{border-color:var(--verde)}
+.addons{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.addon .badge{position:absolute;top:28px;right:24px;font:500 .64rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--noche);background:var(--verde);padding:6px 8px}
+.addon .badge.soon-b{background:transparent;color:var(--grafito-texto,#9A9DA6);border:1px solid var(--linea)}
+.addon.is-soon .ic{border-color:var(--grafito);color:var(--grafito)}
+.addon.is-soon h3{color:var(--plata)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:24px;margin-top:8px}
+.price{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--noche);border:1px solid var(--linea);padding:clamp(28px,4vw,44px)}
+.price.feat{border-color:var(--verde);border-top-width:3px}
+.price .eyebrow{margin-bottom:8px}
+.price .amt{display:flex;align-items:baseline;gap:6px;color:#fff;margin:0}
+.price .amt b{font:800 clamp(3rem,6vw,4.2rem)/1 var(--f-titulo)}
+.price .amt span{font-size:1rem;color:var(--texto)}
+.price .alt-amt{font-size:.95rem;margin:0 0 18px}
+.price .alt-amt b{color:#fff}
+.price .checks{margin:0 0 28px;flex:1}
+.price .btn{align-self:flex-start}
+.price-note{text-align:center;max-width:none;font-size:.85rem;color:var(--grafito-texto,#9A9DA6);margin-top:28px}
+.exo-hero .acc-hint+.acc-hint{margin-top:10px}
+@media (max-width:1024px){.addons{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.prices{grid-template-columns:1fr}.price .btn{align-self:stretch;justify-content:center}}
+@media (max-width:560px){.addons{grid-template-columns:1fr}}
