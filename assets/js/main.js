@@ -128,7 +128,7 @@
       const d = new FormData(form);
       return `Hola Exothink, soy ${d.get('nombre') || ''}` +
         (d.get('empresa') ? ` de ${d.get('empresa')}` : '') + '.\n' +
-        (d.get('interes') ? `Me interesa: ${d.get('interes')}.\n` : '') +
+        (sel && sel.value ? `Me interesa: ${sel.options[sel.selectedIndex].text}.\n` : '') +
         (d.get('mensaje') ? `${d.get('mensaje')}\n` : '') +
         (d.get('email') ? `Correo: ${d.get('email')}` : '') +
         (d.get('telefono') ? ` · Tel: ${d.get('telefono')}` : '');
@@ -138,7 +138,7 @@
       const msg = build();
       const url = via === 'wa'
         ? `https://wa.me/593968545503?text=${encodeURIComponent(msg)}`
-        : `mailto:info@exothink.tech?subject=${encodeURIComponent(sel && sel.value === 'exocollect' ? 'Demo ExoCollect' : 'Contacto desde exothink.tech')}&body=${encodeURIComponent(msg)}`;
+        : `mailto:info@exothink.tech?subject=${encodeURIComponent(sel && sel.value ? 'Interés: ' + sel.options[sel.selectedIndex].text : 'Contacto desde exothink.tech')}&body=${encodeURIComponent(msg)}`;
       window.open(url, via === 'wa' ? '_blank' : '_self');
       // No sabemos si el mensaje se envió: lo decimos y damos los datos de respaldo
       const ok = form.querySelector('.ok');
@@ -258,11 +258,11 @@
     // Contadores
     document.querySelectorAll('[data-count]').forEach(el => {
       const end = parseFloat(el.dataset.count);
-      const obj = { v: 0 };
-      el.textContent = '0';
-      gsap.to(obj, { v: end, duration: 1.8, ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: () => { el.textContent = Math.round(obj.v); } });
+      // El número real queda en el HTML; solo se anima desde 0 cuando entra en pantalla
+      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => {
+        const obj = { v: 0 };
+        gsap.to(obj, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(obj.v); } });
+      } });
     });
 
     // Tarjetas: ligera inclinación al pasar el mouse (solo escritorio)

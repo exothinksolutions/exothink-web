@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -13,24 +14,154 @@
   ],
   "redirects": [
     {
+      "source": "/soluciones",
+      "destination": "/productos",
+      "permanent": true
+    },
+    {
+      "source": "/soluciones.html",
+      "destination": "/productos",
+      "permanent": true
+    },
+    {
+      "source": "/exotalk",
+      "destination": "/productos/exoai",
+      "permanent": true
+    },
+    {
+      "source": "/exotalk.html",
+      "destination": "/productos/exoai",
+      "permanent": true
+    },
+    {
+      "source": "/exoalice",
+      "destination": "/productos/exovision",
+      "permanent": true
+    },
+    {
+      "source": "/exoalice.html",
+      "destination": "/productos/exovision",
+      "permanent": true
+    },
+    {
+      "source": "/exocollect",
+      "destination": "/productos/exoforce/exocollect",
+      "permanent": true
+    },
+    {
+      "source": "/exocollect.html",
+      "destination": "/productos/exoforce/exocollect",
+      "permanent": true
+    },
+    {
       "source": "/exodesk",
-      "destination": "/exosolutions/finext",
+      "destination": "/productos/exosolutions/finext",
       "permanent": true
     },
     {
       "source": "/exodesk.html",
-      "destination": "/exosolutions/finext",
+      "destination": "/productos/exosolutions/finext",
       "permanent": true
     },
     {
       "source": "/finext",
-      "destination": "/exosolutions/finext",
+      "destination": "/productos/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/finext.html",
+      "destination": "/productos/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/fynext",
+      "destination": "/productos/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/fynext.html",
+      "destination": "/productos/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/exosolutions/finext",
+      "destination": "/productos/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/exosolutions/finext.html",
+      "destination": "/productos/exosolutions/finext",
       "permanent": true
     },
     {
       "source": "/exosolutions",
-      "destination": "/soluciones#exosolutions",
-      "permanent": false
+      "destination": "/productos/exosolutions",
+      "permanent": true
+    },
+    {
+      "source": "/exosolutions.html",
+      "destination": "/productos/exosolutions",
+      "permanent": true
+    },
+    {
+      "source": "/exoai",
+      "destination": "/productos/exoai",
+      "permanent": true
+    },
+    {
+      "source": "/exoai.html",
+      "destination": "/productos/exoai",
+      "permanent": true
+    },
+    {
+      "source": "/exoforce",
+      "destination": "/productos/exoforce",
+      "permanent": true
+    },
+    {
+      "source": "/exoforce.html",
+      "destination": "/productos/exoforce",
+      "permanent": true
+    },
+    {
+      "source": "/exonexus",
+      "destination": "/productos/exonexus",
+      "permanent": true
+    },
+    {
+      "source": "/exonexus.html",
+      "destination": "/productos/exonexus",
+      "permanent": true
+    },
+    {
+      "source": "/exovision",
+      "destination": "/productos/exovision",
+      "permanent": true
+    },
+    {
+      "source": "/exovision.html",
+      "destination": "/productos/exovision",
+      "permanent": true
+    },
+    {
+      "source": "/exoclose",
+      "destination": "/productos/exoforce/exoclose",
+      "permanent": true
+    },
+    {
+      "source": "/exoclose.html",
+      "destination": "/productos/exoforce/exoclose",
+      "permanent": true
+    },
+    {
+      "source": "/exocore",
+      "destination": "/productos/exoai/exocore",
+      "permanent": true
+    },
+    {
+      "source": "/exocore.html",
+      "destination": "/productos/exoai/exocore",
+      "permanent": true
     },
     {
       "source": "/ExoDesk-Brochure.pdf",
