@@ -573,3 +573,17 @@ main:focus{outline:none}
 .products .prod:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:1024px){.grid4{grid-template-columns:repeat(2,1fr)}.desk-grid{grid-template-columns:1fr}.fact{max-width:460px}}
 @media (max-width:560px){.grid4{grid-template-columns:1fr}.fact{display:none}}
+/* v3.5 · Finext dentro de ExoSolutions */
+.nav .dd-m a.dd-sub{margin-left:18px;padding-top:8px;padding-bottom:10px;border-left-color:var(--linea)}
+.nav .dd-m a.dd-sub b{font-size:.95rem}
+.nav .dd-m a.dd-sub b::before{content:"↳ ";color:var(--verde)}
+.prod .sub-list{border-top:1px solid var(--linea);padding-top:14px;margin:0 0 18px}
+.prod .sub-list small{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--plata);opacity:.75;margin-bottom:10px}
+.prod .sub-prod{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--linea);background:rgba(0,0,0,.35);color:#fff;transition:border-color .2s,background .2s}
+.prod .sub-prod:hover{border-color:var(--verde);background:rgba(36,175,77,.12)}
+.prod .sub-prod img{height:16px;width:auto}
+.prod .sub-prod span{font-size:.8rem;color:var(--plata)}
+.prod .sub-prod svg{width:16px;height:16px;color:var(--verde)}
+.ftr li.sub{padding-left:14px}
+.ftr li.sub a::before{content:"↳ ";color:var(--verde)}
+@media (max-width:860px){.nav .dd-m a.dd-sub{margin-left:0}}

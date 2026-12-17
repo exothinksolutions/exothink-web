@@ -1,6 +1,41 @@
 {
   "cleanUrls": true,
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/exodesk",
+      "destination": "/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/exodesk.html",
+      "destination": "/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/finext",
+      "destination": "/exosolutions/finext",
+      "permanent": true
+    },
+    {
+      "source": "/exosolutions",
+      "destination": "/soluciones#exosolutions",
+      "permanent": false
+    },
+    {
+      "source": "/ExoDesk-Brochure.pdf",
+      "destination": "/Finext-Brochure.pdf",
+      "permanent": true
+    }
   ]
 }
