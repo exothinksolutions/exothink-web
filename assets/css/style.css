@@ -630,3 +630,60 @@ main:focus{outline:none}
 @media (max-width:1024px){.subcards,.renames{grid-template-columns:repeat(2,1fr)}.layer{grid-template-columns:44px 1fr}.layer span{grid-column:2}}
 @media (max-width:860px){.dd-m.mega{display:none;width:auto;padding:0}.dd.open .dd-m.mega{display:block}.nav .dd-m.mega a.dd-sub,.nav .dd-m a.mg-all{display:none}}
 @media (max-width:620px){.subcards,.subcards.n2,.renames{grid-template-columns:1fr}}
+/* v3.6 · Densidad: títulos más contenidos y menos aire entre secciones */
+h1{font-size:clamp(2.2rem,4.4vw,3.7rem);line-height:1.02}
+h2{font-size:clamp(1.75rem,3.2vw,2.6rem)}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.head{margin-bottom:40px}
+.head.split{gap:28px 48px}
+.hero{min-height:min(100svh,860px);padding:130px 0 72px}
+.hero h1{max-width:19ch;margin:4px 0 22px}
+.hero .lead{max-width:60ch;margin-bottom:30px}
+.phero{padding:150px 0 56px}
+.phero h1{max-width:22ch;margin-bottom:18px}
+.phero .lead{max-width:62ch}
+.manifesto,.claim{padding:clamp(60px,8vw,110px) 0}
+.reveal-text{font-size:clamp(1.4rem,2.5vw,2.15rem);line-height:1.3;max-width:42ch}
+.reveal-text.big{font-size:clamp(1.8rem,3.8vw,3.2rem);max-width:24ch}
+.bigmark{height:125vh}
+.bigmark-stick{gap:28px}
+@media (max-width:860px){.bigmark{height:105vh}}
+.timeline{gap:36px}
+.tl-intro{top:110px}
+.cta{padding:clamp(52px,6vw,80px) 0}
+.cta h2{max-width:22ch}
+.stat{padding:26px 24px}
+.card{padding:30px 26px 28px}
+.card .ic{margin-bottom:20px}
+.media img{aspect-ratio:16/11}
+.media.tall img{aspect-ratio:1/1}
+.subcard{padding:28px 26px 24px}
+.exo-wm{margin-bottom:18px}
+@media (max-width:560px){.hero{padding:110px 0 56px}.phero{padding:120px 0 44px}.sec{padding:52px 0}.head{margin-bottom:28px}}
+.hero h1{font-size:clamp(2.1rem,3.9vw,3.4rem);max-width:23ch}
+/* Tarjetas de producto: foto arriba y texto sobre fondo sólido (más legible) */
+.prod{justify-content:flex-start;min-height:0;padding:0 0 28px;background:var(--espacio)}
+.sec.alt .prod{background:var(--noche)}
+.prod .pbg{position:relative;inset:auto;display:block;height:150px;z-index:0}
+.prod::before{bottom:auto;height:150px;z-index:1;background:linear-gradient(0deg,var(--espacio) 0%,rgba(41,41,51,.35) 55%,rgba(41,41,51,0) 100%)}
+.sec.alt .prod::before{background:linear-gradient(0deg,var(--noche) 0%,rgba(28,31,40,.35) 55%,rgba(28,31,40,0) 100%)}
+.prod>*:not(.pbg){position:relative;z-index:2;margin-left:28px;margin-right:28px}
+.prod>.wm{margin-top:-34px;margin-bottom:16px;height:24px}
+.prod .desc{margin-bottom:10px;line-height:1.4}
+.prod p{margin-bottom:18px;max-width:62ch}
+.prod .link{margin-top:auto;align-self:flex-start}
+.prod .sub-list{margin-bottom:20px}
+.sub-chips{flex-direction:column;gap:6px}
+.prod .sub-prod{display:grid;grid-template-columns:minmax(150px,auto) 1fr 16px;gap:14px;align-items:center;padding:10px 14px;background:rgba(255,255,255,.02)}
+.prod .sub-prod span{font-size:.82rem}
+.prod .sub-prod b{font-size:.82rem;line-height:1.25}
+@media (max-width:560px){.prod .sub-prod{grid-template-columns:1fr 16px}.prod .sub-prod span{display:none}}
+/* Logotipo grande: sin tramo vacío de desplazamiento */
+.bigmark{height:auto;padding:8px 0 clamp(48px,6vw,80px)}
+.bigmark-stick{position:static;height:auto}
+.bigmark-cap{opacity:1;transform:none}
+@media (max-width:860px){.bigmark{height:auto}}
+.manifesto+.bigmark{margin-top:-24px}
+/* Manifiestos centrados */
+.manifesto .wrap{text-align:center}
+.manifesto .reveal-text{margin-left:auto;margin-right:auto}
