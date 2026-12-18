@@ -186,7 +186,7 @@
     scrollers.forEach(el => {
       const r = el.getBoundingClientRect();
       let p;
-      if (el.classList.contains('bigmark')) p = clamp(-r.top / (r.height - vh));
+      if (el.classList.contains('bigmark')) p = clamp((vh - r.top) / (vh / 2 + r.height / 2));
       else if (el.hasAttribute('data-timeline')) p = clamp((vh * 0.6 - r.top) / r.height);
       else p = clamp((vh - r.top) / (r.height + vh));
       el.style.setProperty('--p', p.toFixed(4));
@@ -243,7 +243,7 @@
     gsap.utils.toArray('.manifesto, .claim').forEach(sec => gsap.fromTo(sec, { '--p': 0 }, { '--p': 1, ease: 'none',
       scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
     gsap.utils.toArray('.bigmark').forEach(sec => gsap.fromTo(sec, { '--p': 0 }, { '--p': 1, ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.8 } }));
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'center center', scrub: 0.8 } }));
 
     // Línea de tiempo
     timelines.forEach(tl => {
