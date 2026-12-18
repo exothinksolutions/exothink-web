@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.exothink.tech/</loc></url>
-  <url><loc>https://www.exothink.tech/soluciones</loc></url>
+  <url><loc>https://www.exothink.tech</loc></url>
+  <url><loc>https://www.exothink.tech/productos</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoai</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoai/consultoria-implementacion</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoai/exocore</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoforce</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoforce/exocollect</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exoforce/exoclose</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exonexus</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exovision</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exosolutions</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exosolutions/finext</loc></url>
+  <url><loc>https://www.exothink.tech/productos/exosolutions/desarrollo-a-medida</loc></url>
+  <url><loc>https://www.exothink.tech/tecnologia</loc></url>
+  <url><loc>https://www.exothink.tech/industrias</loc></url>
   <url><loc>https://www.exothink.tech/nosotros</loc></url>
-  <url><loc>https://www.exothink.tech/exocollect</loc></url>
-  <url><loc>https://www.exothink.tech/exosolutions/finext</loc></url>
   <url><loc>https://www.exothink.tech/contacto</loc></url>
 </urlset>
