@@ -684,3 +684,6 @@ h2{font-size:clamp(1.75rem,3.2vw,2.6rem)}
 .bigmark-cap{opacity:1;transform:none}
 @media (max-width:860px){.bigmark{height:auto}}
 .manifesto+.bigmark{margin-top:-24px}
+/* Manifiestos centrados */
+.manifesto .wrap{text-align:center}
+.manifesto .reveal-text{margin-left:auto;margin-right:auto}
