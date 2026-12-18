@@ -687,3 +687,17 @@ h2{font-size:clamp(1.75rem,3.2vw,2.6rem)}
 /* Manifiestos centrados */
 .manifesto .wrap{text-align:center}
 .manifesto .reveal-text{margin-left:auto;margin-right:auto}
+/* Subproductos alineados: todas las filas de una tarjeta comparten columnas */
+.sub-chips{display:grid;grid-template-columns:minmax(170px,max-content) 1fr 16px;gap:6px 0}
+.prod .sub-prod{grid-column:1/-1;grid-template-columns:subgrid;column-gap:18px;min-height:48px;padding:10px 16px}
+.prod .sub-prod .wm,.prod .sub-prod img{height:13px;width:auto;margin:0;align-self:center;justify-self:start}
+.prod .sub-prod b{align-self:center}
+.prod .sub-prod span{align-self:center;line-height:1.35}
+.prod .sub-prod svg{justify-self:end}
+@media (max-width:560px){.sub-chips{grid-template-columns:1fr 16px}.prod .sub-prod span{display:none}}
+/* Tarjetas de subproducto: logotipo o nombre en una franja de la misma altura */
+.subcard>img.wm,.subcard>h3{height:30px;display:flex;align-items:center;margin:0}
+.subcard>img.wm{height:22px;margin:4px 0}
+.subcard h3{font-size:1.25rem;line-height:1}
+.subcard small{min-height:1.3em}
+@media (max-width:560px){.prod .sub-prod svg{grid-column:2;grid-row:1}}
