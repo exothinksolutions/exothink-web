@@ -227,7 +227,7 @@
     gsap.utils.toArray('.hero-bg, .phero .bg').forEach(bg => gsap.to(bg, {
       yPercent: 18, ease: 'none', scrollTrigger: { trigger: bg.parentElement, start: 'top top', end: 'bottom top', scrub: true }
     }));
-    gsap.utils.toArray('.media img, .prod .pbg, .maplink img').forEach(img => gsap.fromTo(img,
+    gsap.utils.toArray('.media img, .maplink img').forEach(img => gsap.fromTo(img,
       { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none',
         scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     gsap.utils.toArray('.cta .bg').forEach(bg => gsap.fromTo(bg, { yPercent: -12 }, { yPercent: 12, ease: 'none',
@@ -301,4 +301,48 @@
 
   // Año en el footer
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  // Casos de uso: pestañas accesibles y flujo que se enciende paso a paso
+  document.querySelectorAll('.case-ui').forEach(ui => {
+    const tabs = [...ui.querySelectorAll('[role=tab]')];
+    const strip = ui.querySelector('.case-tabs');
+    const panel = t => document.getElementById(t.getAttribute('aria-controls'));
+    const play = p => { p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); };
+    const show = (t, focus) => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        panel(x).hidden = !on;
+      });
+      play(panel(t));
+      if (focus) t.focus({ preventScroll: true });
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: t.offsetLeft - strip.offsetLeft - 4, behavior: REDUCE ? 'auto' : 'smooth' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        const j = d ? (i + d + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault();
+        show(tabs[j], true);
+      });
+    });
+    const first = ui.querySelector('.case-panel:not([hidden])');
+    if (!first) return;
+    if (REDUCE || !('IntersectionObserver' in window)) { first.classList.add('play'); return; }
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { const p = ui.querySelector('.case-panel:not([hidden])'); if (!p.classList.contains('play')) play(p); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(ui.querySelector('.case-view'));
+  });
+
+  // Tarjetas de producto: el borde se ilumina siguiendo al cursor
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.xc').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+  }
 })();
